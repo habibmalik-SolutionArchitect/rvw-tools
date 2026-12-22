@@ -1,4 +1,5 @@
-import os
+from decimal import Decimal
 
-def litres_to_m3(litres):
-    return litres/1000
+
+def litres_to_m3(litres: int) -> Decimal:
+    return Decimal(litres) / 1000
