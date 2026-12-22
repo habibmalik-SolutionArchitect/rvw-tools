@@ -3,3 +3,8 @@ __pycache__/
 .venv/
 # Local settings and secrets: never committed
 .env
+.venv/
+__pycache__/
+.coverage
+*.egg-info/
+*.jsonl

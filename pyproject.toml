@@ -1,0 +1,40 @@
+[project]
+name = "rvw-tools"
+version = "0.3.0"
+description = "Command-line tools for Ribble Vale Water meter readings"
+requires-python = ">=3.14"
+dependencies = ["httpx>=0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.2", "coverage>=7.18", "respx>=0.23", "ruff>=0.17.8", "mypy>=2.5", "pre-commit>=4.7"]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rvw_tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: runs against the mock API over real HTTP (slower)"]
+addopts = "--strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["rvw_tools"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["tests/support"]    # the mock is lab code copied from P02-T06, not ours to restyle
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP"]
+
+[tool.mypy]
+strict = true
+files = ["rvw_tools"]
